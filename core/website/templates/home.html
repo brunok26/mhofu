@@ -1,0 +1,444 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    /* --- VIVID COLOR PALETTE --- */
+    :root {
+        --electric-blue: #1A5CFF;
+        --deep-navy: #050a18; 
+    }
+
+    /* --- PREMIUM SERIF TYPOGRAPHY --- */
+    .display-1, .philosophy-text, .display-4, .display-6, h1, h2, h3, h4 {
+        font-family: "Times New Roman", Times, serif;
+    }
+
+    body, p, .btn, .badge, .h5 {
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* --- HERO & TRANSITION LAYERS --- */
+    .hero-v-container {
+        height: 95vh;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center; 
+        justify-content: flex-start; 
+        background: var(--deep-navy);
+        border-radius: 0 0 50px 50px; 
+        padding-left: 2%; 
+    }
+
+    #spiral-canvas {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 0;
+        opacity: 0;
+        transition: opacity 3s ease-in-out;
+    }
+    
+    #bg-video {
+        position: absolute;
+        top: 50%; left: 50%;
+        min-width: 100%; min-height: 100%;
+        width: auto; height: auto;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        opacity: 0.5; 
+        transition: opacity 2s ease-in-out;
+    }
+
+    .hero-v-container::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 15% 50%, transparent 0%, var(--deep-navy) 85%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .hero-content { z-index: 3; position: relative; max-width: 850px; }
+    
+    .display-1 { 
+        font-weight: 700; 
+        letter-spacing: -1px; 
+        color: #fff; 
+        font-size: 3.5rem; 
+        margin-bottom: 1.5rem; 
+        line-height: 1.1;
+    }
+
+    .blue-text { 
+    background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 60%) !important; 
+    -webkit-background-clip: text !important; /* Clips the background to the letters */
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important; /* Makes the original color invisible so the gradient shows */
+    display: inline-block; /* Helps with rendering gradients on some browsers */
+}
+    /* --- PHILOSOPHY --- */
+    #philosophy { padding-top: 120px; padding-bottom: 80px; }
+
+    .philosophy-text {
+    /* 1. Reset font to the sans-serif choice */
+    font-family: 'Inter', sans-serif;
+    
+    /* 2. Set to normal white */
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff; /* This overrides the previous transparent setting */
+    
+    /* 3. Styling adjustments */
+    font-size: 1.8rem; /* Slightly smaller for better readability in sans-serif */
+    font-weight: 300; 
+    line-height: 1.5;
+    background: none; /* Removes the gradient background */
+}
+    /* --- MEETING IMAGE WRAPPER --- */
+    .img-wrapper {
+        position: relative;
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        width: 100%;
+        height: 450px;
+        border-radius: 32px;
+        overflow: hidden;
+    }
+
+    .blurred-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+
+    .glass-center-card {
+        position: relative;
+        width: 80%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.1); 
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 24px;
+        padding: 30px;
+        color: #fff;
+        z-index: 10;
+        transition: all 0.5s ease;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .glass-center-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid var(--electric-blue);
+        box-shadow: 0 15px 45px rgba(26, 92, 255, 0.4);
+    }
+
+    /* --- CINEMATIC BREAK --- */
+    .cinematic-break {
+        min-height: 60vh; 
+        width: 100%; 
+        background-image: 
+            linear-gradient(rgba(0, 0, 0, 0.75), rgba(8, 43, 243, 0.2)), 
+            url("{% static 'images/home.png' %}");
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+        border-radius: 50px; 
+        margin: 4rem 0; 
+        border: 1px solid rgba(26, 92, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem;
+    }
+
+    .value-pill {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 100px;
+        padding: 1rem 2rem;
+        margin: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .value-pill:hover {
+        background: rgba(26, 92, 255, 0.2);
+        border-color: #1A5CFF;
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 10px 30px rgba(26, 92, 255, 0.3);
+    }
+
+    /* --- BENTO CARDS --- */
+    .bento-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(30px);
+        border: 1px solid rgba(26, 92, 255, 0.4);
+        border-radius: 28px;
+        padding: 2.5rem;
+        height: 100%;
+        transition: all 0.4s ease;
+    }
+
+    .bento-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        background: rgba(26, 92, 255, 0.15) !important;
+        border-color: var(--electric-blue) !important;
+    }
+
+    /* --- CTA SECTION --- */
+   .cta-overlay {
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%; 
+        /* This ensures the image fills the area without stretching */
+        background-image: linear-gradient(rgba(5, 10, 24, 0.6), rgba(5, 10, 24, 0.4)), url("{% static 'images/celebration.png' %}");
+        background-position: center; 
+        background-size: cover; 
+        background-repeat: no-repeat;
+        z-index: 1;
+    }
+
+    /* Added this to ensure the container itself has a height/presence */
+    .cta-container {
+        min-height: 400px; /* Adjust this height to your liking */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 40px; 
+        position: relative; 
+        overflow: hidden; 
+        padding: 6rem 2rem; 
+        background-color: var(--deep-navy); 
+        border: 1px solid rgba(26, 92, 255, 0.5);
+    }
+
+    @media (max-width: 768px) {
+        .display-1 { font-size: 2.4rem; }
+        .hero-v-container { height: 85vh; padding-left: 6%; }
+        .cinematic-break { background-attachment: scroll; min-height: 40vh; }
+    }
+
+    /* --- SHATTER & REASSEMBLE ANIMATION --- */
+    .restore-section {
+        padding: 120px 0;
+        background: var(--deep-navy);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+    }
+
+    .restore-text {
+        color: white;
+        font-size: 3rem;
+        font-family: 'Times New Roman', Times, serif;
+        text-align: center;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: 1px;
+    }
+
+    /* Applying your specific blue-text gradient to the last word */
+    .restore-text span {
+        font-style: normal; /* Keeps the bold word upright for contrast */
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <header class="hero-v-container">
+        <canvas id="spiral-canvas"></canvas>
+        <video autoplay muted playsinline id="bg-video">
+            <source src="{% static 'videos/eland1.mp4' %}" type="video/mp4">
+        </video>
+        <div class="container-fluid hero-content">
+            <div class="badge rounded-pill bg-primary text-white mb-3 px-3 py-2 shadow-lg" style="letter-spacing: 2px; background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 50%) !important; border: none !important;">CONSULTING EXCELLENCE</div>
+            <h1 class="display-1">BEYOND<br><span class="blue-text">INNOVATION.</span></h1>
+            <p class="h5 fw-light mb-5 text-white" style="max-width: 500px; line-height: 1.6;">
+                We turn multidisciplinary expertise into globally consistent value.
+            </p>
+            <a href="#philosophy" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold" style="background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 50%) !important; border: none !important;">Explore Now</a>
+        </div>
+    </header>
+
+    <section id="philosophy" class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <p class="philosophy-text">
+                    YeMukono Incorporated is a business driven by the need to provide and 
+                    curate solutions for both the public and private sectors. The solutions we 
+                    provide are centred on our ability to deliver on our customer promise.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="img-wrapper shadow-lg">
+                    <img src="{% static 'images/meeting.png' %}" 
+                         class="blurred-bg" 
+                         alt="Meeting">
+                    <div class="glass-center-card text-center">
+                        <h3 class="blue-text">Our Approach</h3>
+                        <p class="mb-0 fw-light">
+                            Bridging the gap between complex problems and 
+                            accurate, scalable solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="restore-section">
+    <div class="container text-center">
+        <h2 class="restore-text">
+            We are here to <span>RESTORE.</span>
+        </h2>
+    </div>
+</section>
+    <div class="container">
+        <div class="cinematic-break shadow-lg">
+            <div class="d-flex flex-wrap justify-content-center">
+                <div class="value-pill">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Trustworthiness</span>
+                </div>
+                <div class="value-pill">
+                    <i class="bi bi-award"></i>
+                    <span>Credibility & Reliability</span>
+                </div>
+                <div class="value-pill">
+                    <i class="bi bi-gem"></i>
+                    <span>Quality Service Delivery</span>
+                </div>
+                <div class="value-pill">
+                    <i class="bi bi-lightbulb"></i>
+                    <span>Innovation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="services" style="background-color: var(--deep-navy); padding: 100px 0;">
+        <div class="container">
+            <div class="mb-5">
+                <h6 class="text-primary fw-bold" style="letter-spacing: 3px;">OUR PILLARS</h6>
+                <h2 class="display-4 fw-bold text-white">The Yemukono Edge</h2>
+            </div>
+            <div class="row g-4 text-white">
+                <div class="col-lg-8">
+                    <div class="bento-card" style="background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 50%) !important; border: none !important;">
+                        <h2 class="display-6 fw-bold">Complexity</h2>
+                        <p class="h5">We unmask complex issues and offer scalable solutions tailored for the global market.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bento-card">
+                        <h3 class="fw-bold">Clarity</h3>
+                        <p>We strive to deliver solutions that provide our clients with clarity.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bento-card">
+                        <h3 class="fw-bold">Certainty</h3>
+                        <p>We ensure that we are certain of the solutions we provide.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bento-card">
+                        <h3 class="fw-bold">Customisation</h3>
+                        <p>We tailor our solutions to your specific needs and goals.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bento-card">
+                        <h3 class="fw-bold">Collaboration</h3>
+                        <p>We believe in building strong, collaborative partnerships.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="container mb-5 mt-5 pb-5">
+    <div class="cta-container text-center shadow-lg">
+        <div class="cta-overlay"></div>
+        
+        <div style="position: relative; z-index: 2;">
+            <h2 class="h1 fw-bold mb-4 text-white">Ready to catalyze growth?</h2>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold" style="background: linear-gradient(135deg, var(--electric-blue) 0%, #01144d 50%) !important; border: none !important; border: none;">Contact Us Today</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Spiral and Video Logic
+    const canvas = document.getElementById('spiral-canvas');
+    const ctx = canvas.getContext('2d');
+    const vid = document.getElementById("bg-video");
+
+    let width, height, particles;
+    const particleCount = 200;
+
+    function init() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                angle: (i / particleCount) * Math.PI * 2,
+                radius: Math.random() * width,
+                size: Math.random() * 2 + 1,
+                color: Math.random() > 0.5 ? '#1A5CFF' : '#0033cc'
+            });
+        }
+    }
+
+    function draw() {
+        ctx.fillStyle = 'rgba(5, 10, 24, 0.15)';
+        ctx.fillRect(0, 0, width, height);
+        particles.forEach(p => {
+            p.angle += 0.015;
+            p.radius -= 1.2;
+            if (p.radius < 0) p.radius = width * 0.7;
+            const x = width / 2 + Math.cos(p.angle) * p.radius;
+            const y = height / 2 + Math.sin(p.angle) * p.radius;
+            ctx.beginPath();
+            ctx.arc(x, y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+        });
+        requestAnimationFrame(draw);
+    }
+
+    if (vid) {
+        vid.removeAttribute('loop');
+        vid.onended = function() {
+            init();
+            draw();
+            vid.style.opacity = "0";
+            canvas.style.opacity = "0.7";
+            setTimeout(() => { vid.style.display = "none"; }, 2000);
+        };
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Solutions | Yemukono{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    body { 
+        background-color: #121212; 
+        color: #fff;
+        background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #121212 100%);
+        overflow-x: hidden;
+    }
+
+    /* --- OPERATING MODEL PARALLAX & CENTERING --- */
+    .op-model-wrapper {
+        padding: 60px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .op-model-section {
+        position: relative;
+        padding: 80px 40px;
+        background-image: linear-gradient(rgba(18,18,18,0.85), rgba(18,18,18,0.85)), url("{% static 'images/operating_bg.png' %}");
+        background-attachment: fixed;
+        background-position: center;
+        background-size: cover;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        width: 100%;
+        max-width: 1200px;
+        transition: all 0.5s ease;
+    }
+
+    /* --- 5C FOCUS LOGIC --- */
+    .c-column {
+        transition: all 0.5s ease;
+        cursor: pointer;
+        position: relative;
+        z-index: 1;
+    }
+
+    .op-model-section.focus-active .c-column {
+        filter: blur(5px);
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+
+    .op-model-section.focus-active .c-column.is-focused {
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1.15); /* Slightly reduced scale for better fit */
+        z-index: 10;
+    }
+
+    .op-model-section.focus-active .c-column.is-focused .c-icon-box {
+        background: #1A5CFF;
+        border-color: #fff;
+        box-shadow: 0 0 30px rgba(26, 92, 255, 0.6);
+    }
+
+    .op-model-section.focus-active .mb-5 {
+        filter: blur(8px);
+        opacity: 0.2;
+    }
+
+    /* --- TYPEWRITER & ANIMATIONS --- */
+    .typewriter-text {
+        display: inline-block;
+        overflow: hidden;
+        border-right: .15em solid #1A5CFF;
+        white-space: nowrap;
+        margin: 0 auto; 
+        letter-spacing: .10em; 
+        animation: typing 4s steps(50, end) infinite, blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing { 0% { width: 0 } 50% { width: 100% } 90% { width: 100% } 100% { width: 0 } }
+    @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #1A5CFF; } }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes bulb-flicker { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 15px #1A5CFF); } 50% { opacity: 0.3; } }
+    @keyframes blue-flame { 0% { transform: translateY(0); } 50% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px rgba(26, 92, 255, 0.2); } 50% { box-shadow: 0 0 20px rgba(26, 92, 255, 0.5); } }
+
+    .services-hero {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        background-image: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.9)), var(--services-bg);
+        background-size: cover;
+        background-position: center;
+        border-radius: 0 0 50px 50px;
+        padding: 80px 0;
+    }
+
+    .c-icon-box {
+        width: 70px; height: 70px;
+        background: rgba(26, 92, 255, 0.1);
+        border: 1px solid rgba(26, 92, 255, 0.3);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 15px; font-size: 1.5rem;
+        animation: pulse-glow 3s infinite ease-in-out;
+    }
+
+    .ani-spin { animation: spin-slow 8s linear infinite; display: inline-block; color: #1A5CFF; }
+    .ani-flicker { animation: bulb-flicker 2s infinite; color: #fff; }
+    .ani-flame { animation: blue-flame 1.5s infinite alternate; color: #fff; }
+
+    .service-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 32px;
+        padding: 2.5rem;
+        transition: all 0.4s ease;
+    }
+
+    .blue-gradient-text {
+        background: linear-gradient(45deg, #fff, #1A5CFF);
+        background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+
+    .bullet-item { display: flex; align-items: flex-start; margin-bottom: 15px; }
+    .bullet-item i { color: #1A5CFF; margin-right: 12px; margin-top: 4px; }
+
+    @media (max-width: 768px) {
+        .typewriter-text { font-size: 0.85rem; white-space: normal; animation: none; border-right: none; }
+        .op-model-section { padding: 40px 20px; border-radius: 20px; margin: 0 15px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="services-hero" style="--services-bg: url({% static 'images/services.png' %});">
+    <div class="container text-center">
+        <img src="{% static 'images/mh.png' %}" alt="Logo" style="width: 180px;" class="mb-4">
+        <h1 class="display-3 fw-bold mb-3">OUR <span class="blue-gradient-text">SOLUTIONS</span></h1>
+        <div class="d-block">
+            <p class="lead typewriter-text mx-auto">Solving complex issues with precision, speed and certainty.</p>
+        </div>
+    </div>
+</header>
+
+<div class="container op-model-wrapper">
+    <section id="fiveCEngine" class="op-model-section text-center">
+        <div class="mb-5">
+            <h2 class="fw-bold display-5">Our <span style="color:#1A5CFF">Operating Model</span></h2>
+            <p class="text-white-50 mx-auto" style="max-width: 700px;">
+                YeMukono Incorporated operates as a business that solves complex issues faced by both the private and public sector. 
+                We serve with precision, speed and certainty.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 col-lg-2 c-column" onclick="toggleFocus(this)">
+                <div class="c-icon-box"><i class="bi bi-diagram-3-fill ani-spin"></i></div>
+                <h6 class="fw-bold mb-2">Complexity</h6>
+                <p class="small text-white-50">Unmasking complex issues with scalable solutions.</p>
+            </div>
+            <div class="col-md-4 col-lg-2 c-column" onclick="toggleFocus(this)">
+                <div class="c-icon-box"><i class="bi bi-eye-fill ani-flicker"></i></div>
+                <h6 class="fw-bold mb-2">Clarity</h6>
+                <p class="small text-white-50">Providing solutions that deliver total clarity.</p>
+            </div>
+            <div class="col-md-4 col-lg-2 c-column" onclick="toggleFocus(this)">
+                <div class="c-icon-box"><i class="bi bi-shield-check ani-flame"></i></div>
+                <h6 class="fw-bold mb-2">Certainty</h6>
+                <p class="small text-white-50">Ensuring certainty in every solution we provide.</p>
+            </div>
+            <div class="col-md-4 col-lg-2 c-column" onclick="toggleFocus(this)">
+                <div class="c-icon-box"><i class="bi bi-sliders ani-spin"></i></div>
+                <h6 class="fw-bold mb-2">Customisation</h6>
+                <p class="small text-white-50">Tailoring solutions to your specific needs.</p>
+            </div>
+            <div class="col-md-4 col-lg-2 c-column" onclick="toggleFocus(this)">
+                <div class="c-icon-box"><i class="bi bi-people-fill ani-flame"></i></div>
+                <h6 class="fw-bold mb-2">Collaboration</h6>
+                <p class="small text-white-50">Building strong, collaborative partnerships.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="container py-5 mb-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-5">Primary <span class="blue-gradient-text">Services</span></h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <div class="service-card">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center border-end border-secondary border-opacity-25">
+                        <i class="bi bi-connector-fill" style="color:#1A5CFF; font-size: 4rem;"></i>
+                        <h3 class="fw-bold mt-3">Specialised Intermediary</h3>
+                        <p class="text-white-50 small">Analysing needs, providing tailored solutions, and driving implementations.</p>
+                    </div>
+                    <div class="col-md-8 ps-md-5">
+                        <div class="bullet-item"><i class="bi bi-check2-circle"></i><p class="mb-0"><strong>Tailored Implementation:</strong> We provide customised services based on a thorough understanding of your specific needs.</p></div>
+                        <div class="bullet-item"><i class="bi bi-check2-circle"></i><p class="mb-0"><strong>Market Knowledge:</strong> We offer expertise to help clients make informed, strategic decisions.</p></div>
+                        <div class="bullet-item"><i class="bi bi-check2-circle"></i><p class="mb-0"><strong>Tangible Results:</strong> We add value beyond transactions by delivering measurable results.</p></div>
+                        <div class="bullet-item"><i class="bi bi-check2-circle"></i><p class="mb-0"><strong>Strategic Bridge:</strong> We act as the vital link between buyers/sellers and service providers/clients.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFocus(element) {
+    const section = document.getElementById('fiveCEngine');
+    const columns = document.querySelectorAll('.c-column');
+
+    if (element.classList.contains('is-focused')) {
+        section.classList.remove('focus-active');
+        element.classList.remove('is-focused');
+    } else {
+        columns.forEach(col => col.classList.remove('is-focused'));
+        section.classList.add('focus-active');
+        element.classList.add('is-focused');
+    }
+}
+
+document.addEventListener('click', function(event) {
+    const section = document.getElementById('fiveCEngine');
+    if (!section.contains(event.target)) {
+        section.classList.remove('focus-active');
+        document.querySelectorAll('.c-column').forEach(col => col.classList.remove('is-focused'));
+    }
+}, true);
+</script>
+{% endblock %}
