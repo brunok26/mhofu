@@ -121,10 +121,10 @@ STATIC_URL = 'static/'
 # settings.py
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.brunok.co.zw' 
+EMAIL_HOST = '-----' 
 EMAIL_PORT = 465                  # 465 for SSL or 587 for TLS
 EMAIL_USE_SSL = True              # True if using port 465
 EMAIL_USE_TLS = False             # True if using port 587
-EMAIL_HOST_USER = 'media@brunok.co.zw' 
-EMAIL_HOST_PASSWORD = '20M3d!@_bruno25' 
-DEFAULT_FROM_EMAIL = 'YeMukono Inc <media@brunok.co.zw>'
+EMAIL_HOST_USER = '---' 
+EMAIL_HOST_PASSWORD = '----' 
+DEFAULT_FROM_EMAIL = 'YeMukono Inc <---->'
